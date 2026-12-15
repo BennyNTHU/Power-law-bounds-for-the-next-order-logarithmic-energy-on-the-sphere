@@ -1,0 +1,13 @@
+import PerBoxGainProof.Enclosures.Library.PerBoxAt
+import PerBoxGainProof.Enclosures.TaylorBoxes.R07.T7917
+namespace BoxTrial.TAt7917
+open SphericalLogEnergy SphericalLogEnergy.Sector LeanCert.Core Smale7.Fast.Profile Smale7.Fast.Profile.Frozen BoxTrial
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/-- per-box floor re-derived from the kernel-checked packets of `T7917` (q1) -/
+def floorAt : ℚ := 27/100000
+theorem marginAt : BoxMarginAt BoxTrial.T7917.target floorAt :=
+  taylorMarginAt BoxTrial.T7917.vb BoxTrial.P7917c.valid (s := BoxTrial.T7917.sc) (by decide +kernel)
+theorem marginK : BoxMarginAt BoxTrial.T7917.target (floorOfK 4000 7917 BoxTrial.T7917.target) :=
+  boxMarginAt_mono marginAt (by decide +kernel)
+end BoxTrial.TAt7917

@@ -1,0 +1,14 @@
+import PerBoxGainProof.Library.K6At
+import PerBoxGainProof.Gains.QKTL15893L00
+import PerBoxGainProof.Gains.QKTL15893L01
+import PerBoxGainProof.Gains.QKTL15893L11
+import PerBoxGainProof.Floors.TLAt15893L10
+namespace BoxTrial.GK15893
+open SphericalLogEnergy SphericalLogEnergy.Sector LeanCert.Core Smale7.Fast.Profile Smale7.Fast.Profile.Frozen BoxTrial BoxTrial.K6
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+def target : Box := ⟨(1210106927743289/2251799813685248),(2420585829558519/4503599627370496),0,(4998995586381251/4611686018427387904),(1176521422185431/2251799813685248),(4715849351996375/9007199254740992)⟩
+theorem g2 : GainClaim 40 (cutBox (cutBox (⟨(1210106927743289/2251799813685248),(2420585829558519/4503599627370496),0,(4998995586381251/4611686018427387904),(1176521422185431/2251799813685248),(4715849351996375/9007199254740992)⟩ : Box) 1 (4998995586381251/9223372036854775808) true) 2 (2355483760184525/4503599627370496) false) := gainClaim_of_at (by norm_num) BoxTrial.TLAt15893L10.marginAt (by decide +kernel)
+/-- archive line 15893: join of 4 tleaf leaf gain claims -/
+theorem gain : GainClaim 40 target := (gainClaim_join 1 (4998995586381251/9223372036854775808) (gainClaim_join 2 (2355483760184525/4503599627370496) BoxTrial.QKTL15893L00.gain BoxTrial.QKTL15893L01.gain) (gainClaim_join 2 (2355483760184525/4503599627370496) g2 BoxTrial.QKTL15893L11.gain))
+end BoxTrial.GK15893

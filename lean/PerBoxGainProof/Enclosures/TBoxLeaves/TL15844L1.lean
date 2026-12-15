@@ -1,0 +1,12 @@
+import PerBoxGainProof.Enclosures.Library.TaylorMargin
+import PerBoxGainProof.Enclosures.TaylorBoxes.R15.P15844L1c
+import PerBoxGainProof.Enclosures.TaylorBoxes.R15.P15844L1b
+namespace BoxTrial.TL15844L1
+open SphericalLogEnergy SphericalLogEnergy.Sector LeanCert.Core Smale7.Fast.Profile Smale7.Fast.Profile.Frozen BoxTrial
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+def target : Box := (cutBox (⟨(1209548966635377/2251799813685248),(2419469907342695/4503599627370496),0,(4998995586381251/4611686018427387904),(1176521422185431/2251799813685248),(2355483760184525/4503599627370496)⟩ : Box) 1 (4998995586381251/9223372036854775808) true)
+def sc : Fin 3 → ℚ := ![1/10, 1, 1]
+private theorem pass : taylorCheck BoxTrial.P15844L1c.jet BoxTrial.P15844L1b.jet target sc = true := by decide +kernel
+theorem margin : BoxMargin target := taylorMargin BoxTrial.P15844L1b.valid BoxTrial.P15844L1c.valid pass
+end BoxTrial.TL15844L1
