@@ -24,8 +24,8 @@ from generated source, with no precomputed certificate.
 
 ## Building
 
-*Status (2026-12-15): the full build from source is in progress. `VERIFY.md`, with the build log and
-the output of `Proof/Axioms.lean`, will be added when it finishes.*
+`VERIFY.md` records our build from source: the environment, a summary of the build log, and the
+output of `Proof/Axioms.lean`.
 
 Requirements: Lean `v4.32.0` (pinned in `lean/lean-toolchain`, installed by `elan`) and Mathlib
 at commit `81a5d257c8e410db227a6665ed08f64fea08e997` (pinned in `lean/lake-manifest.json`).
