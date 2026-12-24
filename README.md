@@ -128,4 +128,4 @@ the programs that generated them.
    logarithmic energy asymptotics on the sphere, *Contemp. Math.* 578 (2012), 31–61.
 4. S. Smale, Mathematical problems for the next century, *Math. Intelligencer* 20 (1998), 7–15.
 5. C.-E. Lee, On the Rakhmanov–Saff–Zhou conjecture for the logarithmic energy on the sphere,
-   preprint with Lean formalisation, 2026. <https://github.com/BennyNTHU/RSZ>.
+   preprint with Lean formalisation, 2026. <https://github.com/BennyNTHU/On-the-Rakhmanov-Saff-Zhou-conjecture-for-the-logarithmic-energy-on-the-sphere>.
